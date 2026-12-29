@@ -90,3 +90,20 @@ class Career(models.Model):
 
     def __str__(self):
         return f'{self.number}: {self.project_name}'
+
+class Department(models.Model):
+    code = models.CharField('部署コード', max_length=50, unique=True)
+    name = models.CharField('部署名', max_length=100)
+    is_active = models.BooleanField('有効フラグ', default=True)
+    sort_order = models.PositiveIntegerField('表示順', default=0)
+
+    created_at = models.DateTimeField('作成日時', auto_now_add=True)
+    updated_at = models.DateTimeField('更新日時', auto_now=True)
+
+    class Meta:
+        verbose_name = '部署マスタ'
+        verbose_name_plural = '部署マスタ'
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.name

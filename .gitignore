@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 db.sqlite3
-.envbackup.dump
+
+# Environment variables
 .env
+
+# Database backups
 *.dump
